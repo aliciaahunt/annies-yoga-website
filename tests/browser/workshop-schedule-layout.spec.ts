@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('the workshop does not resize or displace the weekly timetable', async ({ page }) => {
-  await page.clock.setFixedTime(new Date(2026, 7, 28, 12))
+  await page.clock.setFixedTime(new Date(2026, 11, 13, 12))
   await page.goto('schedule')
 
   const morningBand = page.locator('[data-time-band="morning"]')
@@ -11,8 +11,8 @@ test('the workshop does not resize or displace the weekly timetable', async ({ p
   expect(normalDayBounds).not.toBeNull()
 
   const nextWeek = page.getByRole('button', { name: 'Next week' })
-  for (let index = 0; index < 8; index += 1) await nextWeek.click()
-  await expect(page.getByText('18 – 24 Oct 2026')).toBeVisible()
+  for (let index = 0; index < 2; index += 1) await nextWeek.click()
+  await expect(page.getByText('27 Dec – 2 Jan 2027')).toBeVisible()
 
   const workshopBandBounds = await morningBand.boundingBox()
   const workshopWeekDayBounds = await morningBand.locator('.timetable-day').nth(1).boundingBox()

@@ -13,6 +13,7 @@ vi.mock('@/components/TurnstileCheck', () => ({
 describe('WorkshopsPage', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
+    vi.setSystemTime(new Date(2026, 11, 23))
     vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'turnstile-site-key')
     vi.stubEnv('VITE_FORMS_ENDPOINT', 'https://forms.example.test/submit')
   })
@@ -25,17 +26,24 @@ describe('WorkshopsPage', () => {
     expect(screen.getByRole('heading', { name: 'Upcoming workshops.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Iyengar Yoga with Aisling Guirke' })).toBeInTheDocument()
     expect(screen.getByText('Saturday 24 October 2026')).toBeInTheDocument()
-    expect(screen.getByText('Aisling Guirke · Level 3 Iyengar Yoga teacher')).toBeInTheDocument()
-    expect(screen.getByText(/One of Ireland’s most senior Iyengar Yoga teachers/)).toHaveTextContent(/Together, Aisling and Annie will guide the day/)
-    expect(screen.getByText('All abilities welcome')).toBeInTheDocument()
-    expect(screen.getByText('Guided by Aisling and Annie')).toBeInTheDocument()
-    expect(screen.getByText('Please bring your own lunch.')).toBeInTheDocument()
-    expect(screen.getByText('Drinks and light refreshments included.')).toBeInTheDocument()
-    expect(screen.getByText('Christ Church, 22 Bowling Grn, Strabane BT82 8BW')).toBeInTheDocument()
-    expect(screen.getByText('Payment is required at the time of booking. Please contact Annie to arrange your preferred payment method.')).toBeInTheDocument()
-    expect(screen.getByRole('list')).toHaveTextContent('10:00 am–4:00 pm, with morning and afternoon practice')
-    expect(screen.getByRole('button', { name: 'View details for Iyengar Yoga with Aisling Guirke' })).toBeInTheDocument()
+    const past = screen.getByRole('region', { name: 'Past Workshops' })
+    expect(past).toHaveTextContent('Iyengar Yoga with Aisling Guirke')
+    expect(within(past).queryByRole('button')).toBeNull()
+    const upcoming = screen.getByRole('region', { name: 'Upcoming workshops.' })
+    expect(upcoming).toHaveTextContent('Wednesday 30 December 2026')
+    expect(upcoming).toHaveTextContent('Please bring a light lunch. Tea and coffee are provided.')
+    expect(upcoming).toHaveTextContent('Morning yoga · 10:00 am–1:00 pm')
+    expect(upcoming).toHaveTextContent('Afternoon yoga · 2:00–4:00 pm')
+    expect(upcoming).toHaveTextContent('£45 per person')
     expect(container.querySelector('script[type="application/ld+json"]')).toHaveTextContent('EventScheduled')
+  })
+
+  it('archives the December workshop after the event', () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 12))
+    const { container } = render(<WorkshopsPage />, { wrapper: MemoryRouter })
+    expect(screen.getByRole('region', { name: 'Past Workshops' })).toHaveTextContent('Yoga Workshop with Annie')
+    expect(screen.queryByRole('button', { name: 'Request a place' })).toBeNull()
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull()
   })
 
   it('opens the shared workshop reservation flow', async () => {
@@ -44,10 +52,10 @@ describe('WorkshopsPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Request a place' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Reserve Iyengar Yoga with Aisling Guirke' })
-    expect(dialog).toHaveTextContent('Saturday 24 October')
-    expect(dialog).toHaveTextContent('All abilities welcome')
-    expect(within(dialog).getByLabelText('Workshop pricing')).toHaveTextContent('£65 including refreshments')
+    const dialog = screen.getByRole('dialog', { name: 'Reserve Yoga Workshop with Annie' })
+    expect(dialog).toHaveTextContent('Wednesday 30 December')
+    expect(dialog).toHaveTextContent('5 hours of yoga')
+    expect(within(dialog).getByLabelText('Workshop pricing')).toHaveTextContent('£45 including tea and coffee')
   })
 
   it('submits the booking as a workshop rather than an ordinary class', async () => {

@@ -1,24 +1,21 @@
 import type { Workshop } from './scheduleData'
 
-export const autumnWorkshop: Workshop = {
+export const decemberWorkshop: Workshop = {
   kind: 'workshop',
-  slug: 'iyengar-yoga-aisling-guirke',
+  slug: 'december-yoga-day',
   activity: 'yoga',
-  day: 'Saturday',
-  name: 'Iyengar Yoga with Aisling Guirke',
-  eventDate: '2026-10-24',
-  displayDate: 'Saturday 24 October 2026',
+  day: 'Wednesday',
+  name: 'Yoga Workshop with Annie',
+  eventDate: '2026-12-30',
+  displayDate: 'Wednesday 30 December 2026',
   time: '10:00 am–4:00 pm',
   startMinutes: 10 * 60,
-  level: 'All abilities welcome',
+  level: 'Not specified',
   place: 'Strabane',
-  address: ['Christ Church', '22 Bowling Grn', 'Strabane BT82 8BW'],
-  duration: 'All day',
-  durationMinutes: 6 * 60,
-  price: 65,
-  description: 'Join Aisling and Annie for a full day of Iyengar Yoga, with morning and afternoon practice guided for people of all abilities. Drinks and light refreshments are included; please bring your own lunch.',
-  teacherQualification: 'Aisling Guirke · Level 3 Iyengar Yoga teacher',
-  teacherIntroduction: 'One of Ireland’s most senior Iyengar Yoga teachers, Aisling brings decades of experience and a warm, encouraging approach. Together, Aisling and Annie will guide the day with clarity and care, helping each student work thoughtfully at a level suited to their practice.',
+  duration: '5 hours of yoga',
+  durationMinutes: 300,
+  price: 45,
+  description: 'Join Annie in Strabane for five hours of yoga, with an hour for lunch between sessions. Please bring a light lunch. Tea and coffee are provided.',
   sessions: [
     { label: 'Morning yoga', time: '10:00 am–1:00 pm' },
     { label: 'Lunch break', time: '1:00–2:00 pm' },
@@ -26,7 +23,10 @@ export const autumnWorkshop: Workshop = {
   ],
 }
 
-export const workshops = [autumnWorkshop] as const
+export function isWorkshopOpen() {
+  // Strabane is on GMT in December.
+  return Date.now() <= Date.parse(`${decemberWorkshop.eventDate}T23:59:59.999Z`)
+}
 
 export function workshopDate(workshop: Workshop) {
   const [year, month, day] = workshop.eventDate.split('-').map(Number)

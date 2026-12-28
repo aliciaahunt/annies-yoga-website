@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { classesForDate, isSchedulePaused } from '@/app/scheduleData'
 
 describe('weekly schedule data', () => {
@@ -8,14 +8,18 @@ describe('weekly schedule data', () => {
     expect(monday.map((item) => item.startMinutes)).toEqual([660, 1080, 1170])
   })
 
-  it.each([new Date(2026, 11, 20), new Date(2026, 11, 26), new Date(2027, 0, 4)])(
-    'removes all classes from 20 December 2026 onwards on %s', (date) => {
+  it.each([new Date(2026, 11, 21), new Date(2026, 11, 26), new Date(2027, 0, 3, 23, 59)])(
+    'removes all classes during the Christmas holiday on %s', (date) => {
     expect(isSchedulePaused(date)).toBe(true)
     expect(classesForDate(date)).toEqual([])
   })
 
-  it('keeps classes before the schedule cutoff', () => {
-    expect(isSchedulePaused(new Date(2026, 11, 19))).toBe(false)
+  it('resumes Monday classes on 4 January 2027', () => {
+    expect(classesForDate(new Date(2027, 0, 4))).toHaveLength(3)
+  })
+
+  it('keeps classes before the holiday', () => {
+    expect(isSchedulePaused(new Date(2026, 11, 20))).toBe(false)
     expect(classesForDate(new Date(2026, 11, 19))).not.toHaveLength(0)
   })
 
@@ -29,16 +33,15 @@ describe('weekly schedule data', () => {
     (date) => expect(classesForDate(date)).toEqual([]),
   )
 
-  it('replaces the Saturday class with the workshop on 24 October', () => {
-    expect(classesForDate(new Date(2026, 9, 24))).toEqual([
-      expect.objectContaining({
-        kind: 'workshop',
-        name: 'Iyengar Yoga with Aisling Guirke',
-        level: 'All abilities welcome',
-        time: '10:00 am–4:00 pm',
-        price: 65,
-      }),
+  it('offers only the December workshop during the holiday and closes past bookings', () => {
+    vi.setSystemTime(new Date(2026, 11, 23))
+    expect(classesForDate(new Date(2026, 9, 24))).toEqual([])
+    expect(classesForDate(new Date(2026, 11, 30))).toEqual([
+      expect.objectContaining({ kind: 'workshop', price: 45, durationMinutes: 300 }),
     ])
+    vi.setSystemTime(new Date(2027, 0, 1))
+    expect(classesForDate(new Date(2026, 11, 30))).toEqual([])
+    vi.useRealTimers()
   })
 
   it('cancels the Pilates class on Friday 20 November', () => {

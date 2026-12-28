@@ -64,7 +64,9 @@ export default function ClassReservationDialog({ selectedClass, onClose }: {
           <div><dt>Date</dt><dd>{selectedClass.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</dd></div>
           <div><dt>Time</dt><dd>{selectedClass.time} · {selectedClass.duration}</dd></div>
           <div><dt>Location</dt><dd>{selectedClass.place}</dd></div>
-          <div><dt>Level</dt><dd>{selectedClass.level}</dd></div>
+          {selectedClass.kind === 'workshop' ? (
+            <div><dt>Lunch</dt><dd>1:00–2:00 pm · Please bring a light lunch.</dd></div>
+          ) : <div><dt>Level</dt><dd>{selectedClass.level}</dd></div>}
         </dl>
         <ClassReservationForm selectedClass={selectedClass} />
       </div>

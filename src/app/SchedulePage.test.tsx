@@ -31,6 +31,13 @@ describe('SchedulePage reservations', () => {
     vi.unstubAllGlobals()
   })
 
+  it('shows the holiday notice during the Christmas break', () => {
+    vi.setSystemTime(new Date(2026, 11, 23, 12))
+    render(<SchedulePage />, { wrapper: MemoryRouter })
+
+    expect(screen.getByRole('status')).toHaveTextContent('Regular classes pause for Annie’s holiday from Monday 21 December 2026 and resume on Monday 4 January 2027.')
+  })
+
   it('reserves enough title line height for letters with descenders', () => {
     const css = readFileSync('src/styles/components.css', 'utf8')
     const titleRule = css.match(/\.class-event h3 \{([^}]+)\}/)?.[1]
@@ -95,34 +102,34 @@ describe('SchedulePage reservations', () => {
     expect(regularYogaCard).toHaveClass('class-event-yoga')
   })
 
-  it('shows the October workshop as a tall block spanning the daytime schedule', () => {
-    vi.setSystemTime(new Date(2026, 9, 18, 12))
+  it('shows the December workshop as a tall block spanning the daytime schedule', () => {
+    vi.setSystemTime(new Date(2026, 11, 27, 12))
     render(<SchedulePage />, { wrapper: MemoryRouter })
 
-    const workshopBlock = screen.getAllByRole('heading', { name: 'Iyengar Yoga with Aisling Guirke' })
+    const workshopBlock = screen.getAllByRole('heading', { name: 'Yoga Workshop with Annie' })
       .map((heading) => heading.closest('article'))
       .find((article) => article?.classList.contains('workshop-schedule-block'))
 
     expect(workshopBlock).toBeInTheDocument()
     expect(workshopBlock?.parentElement).toHaveClass('workshop-schedule-overlay')
     expect(workshopBlock?.parentElement).toHaveStyle({
-      '--workshop-column': '7',
+      '--workshop-column': '4',
       '--workshop-offset': '126px',
     })
     expect(workshopBlock).toHaveTextContent('10:00 am–4:00 pm')
-    expect(workshopBlock).toHaveTextContent('All abilities welcome')
+    expect(workshopBlock).toHaveTextContent('5 hours of yoga')
     expect(workshopBlock).toHaveTextContent('Morning yoga 10:00 am–1:00 pm · Lunch break 1:00–2:00 pm · Afternoon yoga 2:00–4:00 pm')
   })
 
   it('presents the workshop as a compact notice before class pricing', () => {
     render(<SchedulePage />, { wrapper: MemoryRouter })
 
-    const notice = screen.getByRole('complementary', { name: 'Iyengar Yoga with Aisling Guirke' })
+    const notice = screen.getByRole('complementary', { name: 'Yoga Workshop with Annie' })
     const pricing = screen.getByRole('region', { name: 'Class pricing' })
     expect(notice.compareDocumentPosition(pricing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(notice).toHaveTextContent('guided for people of all abilities')
-    expect(notice).toHaveTextContent('24 October 2026')
-    expect(notice).toHaveTextContent('£65')
+    expect(notice).toHaveTextContent('Please bring a light lunch')
+    expect(notice).toHaveTextContent('30 December 2026')
+    expect(notice).toHaveTextContent('£45')
     expect(within(notice).getByRole('link', { name: 'View workshop' })).toHaveAttribute('href', '/workshops')
   })
 

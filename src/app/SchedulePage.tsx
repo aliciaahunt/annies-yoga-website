@@ -9,7 +9,8 @@ import {
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { CLASS_PRICE_PLANS } from './classPricing'
-import { autumnWorkshop, classesForDate, isSchedulePaused, type YogaClass } from './scheduleData'
+import { decemberWorkshop as workshop, isWorkshopOpen } from './workshopsData'
+import { classesForDate, isSchedulePaused, type YogaClass } from './scheduleData'
 import ClassReservationDialog, { type SelectedClass } from '@/components/ClassReservationDialog'
 import PageHero from '@/components/PageHero'
 import SiteFooter from '@/components/SiteFooter'
@@ -59,22 +60,24 @@ export default function SchedulePage() {
               <p>Choose a class below and send Annie a reservation request. Classes are welcoming and clearly marked by level.</p>
             </div>
 
-            <aside className="workshop-notice" aria-labelledby="autumn-workshop-title">
-              <div className="workshop-notice-copy">
-                <p className="eyebrow">Featured workshop</p>
-                <h3 id="autumn-workshop-title">{autumnWorkshop.name}</h3>
-                <p>{autumnWorkshop.description}</p>
-              </div>
-              <div className="workshop-notice-details" aria-label="Workshop details">
-                <span><CalendarDays size={14} aria-hidden="true" />{autumnWorkshop.displayDate.replace(/^Saturday /, '')}</span>
-                <span><Clock3 size={14} aria-hidden="true" />{autumnWorkshop.time}</span>
-                <span><MapPin size={14} aria-hidden="true" />{autumnWorkshop.place}</span>
-                <strong>£{autumnWorkshop.price}</strong>
-              </div>
-              <Link className="button button-dark" to="/workshops">
-                View workshop <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </aside>
+            {isWorkshopOpen() && (
+              <aside className="workshop-notice" aria-labelledby="featured-workshop-title">
+                <div className="workshop-notice-copy">
+                  <p className="eyebrow">Featured workshop</p>
+                  <h3 id="featured-workshop-title">{workshop.name}</h3>
+                  <p>{workshop.description}</p>
+                </div>
+                <div className="workshop-notice-details" aria-label="Workshop details">
+                  <span><CalendarDays size={14} aria-hidden="true" />{workshop.displayDate}</span>
+                  <span><Clock3 size={14} aria-hidden="true" />{workshop.time}</span>
+                  <span><MapPin size={14} aria-hidden="true" />{workshop.place}</span>
+                  <strong>£{workshop.price}</strong>
+                </div>
+                <Link className="button button-dark" to="/workshops">
+                  View workshop <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </aside>
+            )}
 
             <section className="schedule-pricing" aria-label="Class pricing">
               <header className="schedule-pricing-heading">
@@ -115,6 +118,12 @@ export default function SchedulePage() {
               )}
             </div>
 
+            {week.some(isSchedulePaused) && (
+              <p className="holiday-notice" role="status">
+                Regular classes pause for Annie’s holiday from Monday 21 December 2026 and resume on Monday 4 January 2027. The workshop on Wednesday 30 December is the only exception.
+              </p>
+            )}
+
             {isMobile ? (
               <MobileSchedule
                 week={week}
@@ -152,7 +161,9 @@ function DesktopSchedule({ week, onChooseClass }: ScheduleProps) {
         <div className="timetable-break-label" aria-hidden="true"><span>Break</span></div>
         <div className="timetable-break">
           <span aria-hidden="true" />
-          <p>Afternoon break <small>No classes scheduled 12:45–4:00 pm</small></p>
+          {!week.some((date) => classesForDate(date).some((item) => item.kind === 'workshop')) && (
+            <p>Afternoon break <small>No classes scheduled 12:45–4:00 pm</small></p>
+          )}
           <span aria-hidden="true" />
         </div>
         <TimetableBand band={TIME_BANDS[1]} week={week} onChooseClass={onChooseClass} />
@@ -219,7 +230,7 @@ function TimetableBand({ band, week, onChooseClass, showEmptyState = false, show
                 />
               ))}
               {showEmptyState && !allDayClasses.length && (
-                <p className="no-classes">{isSchedulePaused(date) ? 'Schedule paused' : 'No classes'}</p>
+                <p className="no-classes">{isSchedulePaused(date) ? 'On holiday' : 'No classes'}</p>
               )}
             </section>
           )
@@ -241,7 +252,7 @@ function WorkshopScheduleBlock({ date, dayIndex, onChooseClass }: {
   dayIndex: number
   onChooseClass: (item: YogaClass, date: Date) => void
 }) {
-  const morningOffset = ((autumnWorkshop.startMinutes - TIME_BANDS[0].startMinutes) / 60) * HOUR_HEIGHT
+  const morningOffset = ((workshop.startMinutes - TIME_BANDS[0].startMinutes) / 60) * HOUR_HEIGHT
   const style = {
     '--workshop-column': dayIndex + 1,
     '--workshop-offset': `${morningOffset}px`,
@@ -251,13 +262,13 @@ function WorkshopScheduleBlock({ date, dayIndex, onChooseClass }: {
     <div className="workshop-schedule-overlay" style={style}>
       <article className="workshop-schedule-block">
         <div>
-          <time>{autumnWorkshop.time}</time>
-          <span>£{autumnWorkshop.price}</span>
+          <time>{workshop.time}</time>
+          <span>£{workshop.price}</span>
         </div>
-        <h3>{autumnWorkshop.name}</h3>
-        <p>{autumnWorkshop.level}</p>
-        <small>{autumnWorkshop.sessions.map((session) => `${session.label} ${session.time}`).join(' · ')}</small>
-        <button type="button" onClick={() => onChooseClass(autumnWorkshop, date)}>
+        <h3>{workshop.name}</h3>
+        <p>{workshop.duration}</p>
+        <small>{workshop.sessions.map((session) => `${session.label} ${session.time}`).join(' · ')}</small>
+        <button type="button" onClick={() => onChooseClass(workshop, date)}>
           Request a place <ArrowRight size={13} aria-hidden="true" />
         </button>
       </article>
@@ -297,7 +308,7 @@ function MobileSchedule({ week, selectedDayIndex, onSelectDay, onChooseClass }: 
           {dayClasses.map((item) => (
             <ClassCard item={item} date={date} onChooseClass={onChooseClass} key={`${item.name}-${item.time}-${item.place}`} />
           ))}
-          {!dayClasses.length && <p className="mobile-no-classes">{isSchedulePaused(date) ? 'No classes scheduled from 20 December.' : 'No classes scheduled.'}</p>}
+          {!dayClasses.length && <p className="mobile-no-classes">{isSchedulePaused(date) ? 'Annie is on holiday.' : 'No classes scheduled.'}</p>}
         </div>
       </section>
     </div>
@@ -330,7 +341,7 @@ function ClassCard({ item, date, positionFromMinutes, onChooseClass }: ClassCard
 
   return (
     <article className={`class-event class-event-${classType}${positioned ? ' is-positioned' : ''}`} style={style}>
-      <div className="class-event-topline"><time>{item.time}</time><span className="level-badge">{item.level}</span></div>
+      <div className="class-event-topline"><time>{item.time}</time><span className="level-badge">{item.kind === 'workshop' ? '£' + item.price : item.level}</span></div>
       <h3>{item.name}</h3>
       <div className="class-event-details">
         <span><MapPin size={13} aria-hidden="true" />{item.place}</span>

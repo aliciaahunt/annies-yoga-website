@@ -155,6 +155,7 @@
 .workshop-notice-details span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 .workshop-notice-details strong { align-self: center; color: var(--ink); font-family: var(--serif); font-size: 24px; font-weight: 500; }
 .workshop-notice .button { display: flex; align-items: center; gap: 7px; min-height: 42px; padding-inline: 17px; white-space: nowrap; }
+.holiday-notice { margin: 0 0 22px; padding: 16px 20px; background: var(--cream); color: var(--ink); text-align: center; }
 .week-controls { display: flex; align-items: center; min-height: 64px; margin-bottom: 22px; border-block: 1px solid var(--line); }
 .week-controls button { display: grid; width: 46px; height: 46px; place-items: center; color: var(--ink); background: transparent; cursor: pointer; }
 .week-controls button:hover { background: var(--cream); }
@@ -268,14 +269,14 @@
 .workshops-page { min-height: 100vh; background: var(--paper); }
 .workshops-hero > img { object-position: center 48%; }
 .workshop-cards { grid-template-columns: 1fr; }
-.workshop-card { cursor: default; }
+.workshop-card, .workshops-page .retreat-journal-card { cursor: default; }
 .workshop-card h3 { min-height: 0; }
 .workshop-card-featured { width: min(100%, 760px); margin-inline: auto; padding: 0; }
 .workshop-card-featured .retreat-card-image { width: 100%; height: auto; aspect-ratio: 4/3; margin: 0; }
 .workshop-card-featured .retreat-card-image img { object-position: center 48%; }
 .workshop-card-content { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: clamp(28px, 3.5vw, 42px); }
 .workshop-teacher-qualification { margin: 0 0 14px; color: var(--moss-deep); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-.workshop-teacher-introduction { max-width: 620px; margin: 0 0 25px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.retreat-card-description { max-width: 620px; margin: 0 0 25px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .workshop-card-featured .retreat-card-meta { margin-bottom: 22px; }
 .workshop-card-featured .retreat-card-details { margin-bottom: 30px; }
 .workshop-card-featured .button { align-self: flex-start; margin-top: auto; cursor: pointer; }

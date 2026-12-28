@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 import { useState } from 'react'
-import { autumnWorkshop, workshopDate } from './workshopsData'
+import { decemberWorkshop as workshop, isWorkshopOpen, workshopDate } from './workshopsData'
 import ClassReservationDialog, { type SelectedClass } from '@/components/ClassReservationDialog'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
@@ -9,32 +9,29 @@ import { siteUrl } from '@/lib/siteUrl'
 const eventStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Event',
-  name: autumnWorkshop.name,
-  startDate: '2026-10-24T10:00:00+01:00',
-  endDate: '2026-10-24T16:00:00+01:00',
+  name: workshop.name,
+  startDate: '2026-12-30T10:00:00Z',
+  endDate: '2026-12-30T16:00:00Z',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  description: autumnWorkshop.description,
+  description: workshop.description,
   location: {
     '@type': 'Place',
-    name: "Annie's Yoga",
+    name: workshop.place,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Christ Church, 22 Bowling Grn',
       addressLocality: 'Strabane',
-      postalCode: 'BT82 8BW',
       addressCountry: 'GB',
     },
   },
   organizer: { '@type': 'Organization', name: "Annie's Yoga", url: 'https://anniesyoga.uk/' },
   performer: [
-    { '@type': 'Person', name: 'Aisling Guirke' },
     { '@type': 'Person', name: 'Annie McGowan' },
   ],
   offers: {
     '@type': 'Offer',
     url: 'https://anniesyoga.uk/workshops',
-    price: autumnWorkshop.price,
+    price: workshop.price,
     priceCurrency: 'GBP',
     availability: 'https://schema.org/InStock',
   },
@@ -43,7 +40,8 @@ const eventStructuredData = {
 export default function WorkshopsPage() {
   const [selectedClass, setSelectedClass] = useState<SelectedClass | null>(null)
 
-  const requestPlace = () => setSelectedClass({ ...autumnWorkshop, date: workshopDate(autumnWorkshop) })
+  const open = isWorkshopOpen()
+  const requestPlace = () => setSelectedClass({ ...workshop, date: workshopDate(workshop) })
 
   return (
     <div className="workshops-page">
@@ -77,45 +75,82 @@ export default function WorkshopsPage() {
               </div>
             </header>
 
-            <div className="retreat-cards workshop-cards">
-              <article className="retreat-card lift-card workshop-card workshop-card-featured">
-                <button className="retreat-card-image" type="button" onClick={requestPlace} aria-label={`View details for ${autumnWorkshop.name}`}>
-                  <img src={siteUrl('/images/aisling-guirke-workshop.jpg')} alt="Aisling Guirke guiding students during an Iyengar yoga workshop" loading="lazy" />
-                  <span>View workshop <ArrowRight size={16} aria-hidden="true" /></span>
-                </button>
-                <div className="retreat-card-topline"><span>Bookings open</span></div>
-                <div className="workshop-card-content">
-                  <div className="retreat-card-body">
-                    <p className="workshop-teacher-qualification">{autumnWorkshop.teacherQualification}</p>
-                    <h3>{autumnWorkshop.name}</h3>
-                    <p className="workshop-teacher-introduction">{autumnWorkshop.teacherIntroduction}</p>
-                    <div className="retreat-card-meta">
-                      <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime={autumnWorkshop.eventDate}>{autumnWorkshop.displayDate}</time></p>
-                      <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" />{autumnWorkshop.address.join(', ')}</p>
-                    </div>
-                    <ul className="retreat-card-details">
-                      <li>{autumnWorkshop.level}</li>
-                      <li>{autumnWorkshop.time}, with morning and afternoon practice</li>
-                      <li>Guided by Aisling and Annie</li>
-                      <li>Drinks and light refreshments included.</li>
-                      <li>Please bring your own lunch.</li>
-                      <li>£{autumnWorkshop.price} per person</li>
-                      <li>Payment is required at the time of booking. Please contact Annie to arrange your preferred payment method.</li>
-                    </ul>
-                  </div>
-                  <button className="button button-dark" type="button" onClick={requestPlace}>
-                    Request a place <ArrowRight size={17} aria-hidden="true" />
+            {open ? (
+              <div className="retreat-cards workshop-cards">
+                <article className="retreat-card lift-card workshop-card workshop-card-featured">
+                  <button className="retreat-card-image" type="button" onClick={requestPlace} aria-label={`View details for ${workshop.name}`}>
+                    <img src={siteUrl('/images/class-yoga-props.jpg')} alt="Yoga props ready for practice" loading="lazy" />
+                    <span>View workshop <ArrowRight size={16} aria-hidden="true" /></span>
                   </button>
-                </div>
-              </article>
+                  <div className="retreat-card-topline"><span>Bookings open</span></div>
+                  <div className="workshop-card-content">
+                    <div className="retreat-card-body">
+                      <p className="workshop-teacher-qualification">Five hours of yoga</p>
+                      <h3>{workshop.name}</h3>
+                      <p className="retreat-card-description">{workshop.description}</p>
+                      <div className="retreat-card-meta">
+                        <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime={workshop.eventDate}>{workshop.displayDate}</time></p>
+                        <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" />{workshop.place}</p>
+                      </div>
+                      <ul className="retreat-card-details">
+                        {workshop.sessions.map(({ label, time }) => <li key={label}>{label} · {time}</li>)}
+                        <li>£{workshop.price} per person</li>
+                      </ul>
+                    </div>
+                    <button className="button button-dark" type="button" onClick={requestPlace}>
+                      Request a place <ArrowRight size={17} aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              </div>
+            ) : <p>New workshop dates will be announced here.</p>}
+          </div>
+        </section>
+
+        <section className="retreat-journals" aria-labelledby="past-workshops-heading">
+          <div className="section-shell">
+            <header className="retreats-section-heading">
+              <h2 id="past-workshops-heading">Past <em>Workshops</em></h2>
+            </header>
+            <div className="retreat-journal-cards">
+              {!open && (
+                <PastWorkshop image="class-yoga-props" name={workshop.name} date={workshop.displayDate}>
+                  Five hours of yoga with Annie in Strabane, with a break for lunch between sessions.
+                </PastWorkshop>
+              )}
+              <PastWorkshop image="aisling-guirke-workshop" name="Iyengar Yoga with Aisling Guirke" date="Saturday 24 October 2026">
+                Aisling Guirke, a Level 3 Iyengar Yoga teacher, joined Annie at Christ Church in Strabane for a day of practice for all abilities.
+              </PastWorkshop>
             </div>
           </div>
         </section>
       </main>
 
       <SiteFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventStructuredData) }} />
+      {open && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventStructuredData) }} />}
       {selectedClass && <ClassReservationDialog selectedClass={selectedClass} onClose={() => setSelectedClass(null)} />}
     </div>
+  )
+}
+
+function PastWorkshop({ image, name, date, children }: {
+  image: string
+  name: string
+  date: string
+  children: string
+}) {
+  return (
+    <article className="retreat-journal-card">
+      <div className="retreat-journal-card-image">
+        <img src={siteUrl(`/images/${image}.jpg`)} alt="" loading="lazy" />
+      </div>
+      <div className="retreat-journal-card-copy">
+        <h3>{name}</h3>
+        <div className="retreat-journal-card-details">
+          <span><CalendarDays size={17} aria-hidden="true" />{date}</span>
+          <p>{children}</p>
+        </div>
+      </div>
+    </article>
   )
 }

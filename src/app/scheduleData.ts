@@ -1,3 +1,5 @@
+import { decemberWorkshop, isWorkshopOpen } from './workshopsData'
+
 type BaseYogaClass = {
   activity: 'yoga' | 'pilates'
   day: string
@@ -15,11 +17,8 @@ export type Workshop = BaseYogaClass & {
   slug: string
   eventDate: string
   displayDate: string
-  address: readonly string[]
   price: number
   description: string
-  teacherIntroduction: string
-  teacherQualification: string
   sessions: readonly { label: string; time: string }[]
 }
 
@@ -42,16 +41,14 @@ export const weeklyClasses: YogaClass[] = [
   { kind: 'class', activity: 'yoga', day: 'Saturday', name: 'Yoga', time: '9:00 am', startMinutes: 9 * 60, level: 'Beginners welcome', place: 'Strabane', duration: '90 min', durationMinutes: 90 },
 ]
 
-export { autumnWorkshop } from './workshopsData'
 
 const SATURDAY_CLASS_EXCEPTIONS = new Set(['2026-09-12', '2026-09-19', '2026-10-24', '2026-11-21'])
 const CLASS_CANCELLATIONS = new Set(['2026-11-20'])
 
 export function classesForDate(date: Date) {
-  if (isSchedulePaused(date)) return []
-
   const dateKey = formatDateKey(date)
-  if (dateKey === autumnWorkshop.eventDate) return [autumnWorkshop]
+  if (dateKey === decemberWorkshop.eventDate && isWorkshopOpen()) return [decemberWorkshop]
+  if (isSchedulePaused(date)) return []
   if (CLASS_CANCELLATIONS.has(dateKey)) return []
 
   const dayName = date.toLocaleDateString('en-GB', { weekday: 'long' })
@@ -61,7 +58,7 @@ export function classesForDate(date: Date) {
 }
 
 export function isSchedulePaused(date: Date) {
-  return date >= new Date(2026, 11, 20)
+  return date >= new Date(2026, 11, 21) && date < new Date(2027, 0, 4)
 }
 
 function formatDateKey(date: Date) {
@@ -70,4 +67,3 @@ function formatDateKey(date: Date) {
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
 }
-import { autumnWorkshop } from './workshopsData'
