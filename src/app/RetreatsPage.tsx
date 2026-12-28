@@ -13,15 +13,26 @@ import { siteUrl } from '@/lib/siteUrl'
 const retreatImagePath = '/images/retreats/santillan-july-2026'
 const novemberRetreatImagePath = '/images/retreats/santillan-november-2025'
 const irelandRetreatImagePath = '/images/retreats/ireland-retreats'
+const blueHavenNovemberPath = '/images/retreats/blue-haven-november-2026'
+const blueHavenNovemberCover = {
+  src: `${blueHavenNovemberPath}/coastal-yoga-group.jpg`,
+  alt: 'Retreat guests spelling out YOGA with their poses by the sea at sunset',
+}
 
 const retreatJournals: RetreatJournal[] = [
   {
     title: 'November at The Blue Haven',
     location: 'Kilcar, Co. Donegal',
     dates: '20–22 November 2026',
-    cover: blueHavenPhotos.cottages.src,
-    coverAlt: blueHavenPhotos.cottages.alt,
-    photos: blueHavenGallery.photos,
+    cover: blueHavenNovemberCover.src,
+    coverAlt: blueHavenNovemberCover.alt,
+    photos: [
+      blueHavenNovemberCover,
+      { src: `${blueHavenNovemberPath}/supported-shoulder-stand.jpg`, alt: 'A teacher kneeling beside a guest practising a supported shoulder stand at the wall' },
+      { src: `${blueHavenNovemberPath}/shared-meal.jpg`, alt: 'The retreat group sharing a meal by the windows at The Blue Haven' },
+      { src: `${blueHavenNovemberPath}/donegal-cliffs.jpg`, alt: 'Waves breaking below the grassy cliffs on the Donegal coast' },
+      ...blueHavenGallery.photos,
+    ],
   },
   {
     title: 'Summer at Santillán',

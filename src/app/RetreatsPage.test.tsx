@@ -50,7 +50,16 @@ describe('upcoming retreats', () => {
     const journal = screen.getByRole('button', { name: /November at The Blue Haven/ })
     expect(journal).toHaveTextContent('20–22 November 2026')
     await user.click(journal)
-    expect(screen.getByRole('dialog', { name: 'November at The Blue Haven photo journal' })).toHaveTextContent('Kilcar, Co. Donegal')
+    const viewer = screen.getByRole('dialog', { name: 'November at The Blue Haven photo journal' })
+    expect(viewer).toHaveTextContent('Kilcar, Co. Donegal')
+    expect(viewer).toHaveTextContent('1 / 9')
+    expect(within(viewer).getByRole('img')).toHaveAttribute('src', within(journal).getByRole('img').getAttribute('src'))
+    const next = within(viewer).getByRole('button', { name: 'Next photograph' })
+    for (const file of ['coastal-yoga-group', 'supported-shoulder-stand', 'shared-meal', 'donegal-cliffs']) {
+      expect(within(viewer).getByRole('img')).toHaveAttribute('src', `/images/retreats/blue-haven-november-2026/${file}.jpg`)
+      await user.click(next)
+    }
+    expect(within(viewer).getByRole('img')).toHaveAttribute('src', expect.stringContaining('donegal-bay-view.png'))
   })
 
   it('shows the high-resolution sea-view dining room photograph in the Blue Haven gallery', async () => {
