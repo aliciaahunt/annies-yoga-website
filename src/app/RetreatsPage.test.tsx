@@ -24,23 +24,30 @@ describe('retreats page ending', () => {
 })
 
 describe('upcoming retreats', () => {
-  it('presents the Blue Haven weekend retreat and accommodation prices', () => {
+  it('offers enquiries for the February Blue Haven weekend retreat', async () => {
     render(<RetreatsPage />, { wrapper: MemoryRouter })
 
     expect(screen.getByRole('heading', { name: 'The Blue Haven' })).toBeInTheDocument()
-    expect(screen.getByText('20–22 November 2026')).toBeInTheDocument()
-    expect(screen.getByText('10 hours of Iyengar yoga included')).toBeInTheDocument()
-    expect(screen.getByText('Friday scones, all Saturday meals, and Sunday breakfast and lunch included')).toBeInTheDocument()
-    expect(screen.getByText('Shared accommodation: €395 per person')).toBeInTheDocument()
-    expect(screen.getByText('Single accommodation: €480 per person')).toBeInTheDocument()
-    expect(screen.getByText('A €100 deposit is required at the time of booking. The remaining balance is due no later than 24 hours before the retreat begins.')).toBeInTheDocument()
+    expect(screen.getByText('5–7 February 2027')).toHaveAttribute('datetime', '2027-02-05/2027-02-07')
+    expect(screen.queryByText(/€395|€480/)).toBeNull()
     expect(screen.getByRole('button', { name: 'View photos from The Blue Haven' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'A sweeping view over the beach and Donegal Bay near The Blue Haven' })).toHaveAttribute(
       'src',
       expect.stringContaining('/images/retreats/upcoming/blue-haven/donegal-bay-view.png'),
     )
     expect(screen.getByText('View 5 photos')).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: 'Book with Annie' })).toHaveLength(2)
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Enquire with Annie' }))
+    expect(screen.getByRole('dialog', { name: 'Enquire about The Blue Haven weekend retreat, 5–7 February 2027' })).toBeInTheDocument()
+  })
+
+  it('opens the November Blue Haven retreat in the past retreat gallery', async () => {
+    const user = userEvent.setup()
+    render(<RetreatsPage />, { wrapper: MemoryRouter })
+
+    const journal = screen.getByRole('button', { name: /November at The Blue Haven/ })
+    expect(journal).toHaveTextContent('20–22 November 2026')
+    await user.click(journal)
+    expect(screen.getByRole('dialog', { name: 'November at The Blue Haven photo journal' })).toHaveTextContent('Kilcar, Co. Donegal')
   })
 
   it('shows the high-resolution sea-view dining room photograph in the Blue Haven gallery', async () => {

@@ -28,6 +28,14 @@ const blueHavenGallery: RetreatPhotoGalleryData = {
 
 const retreatJournals: RetreatJournal[] = [
   {
+    title: 'November at The Blue Haven',
+    location: 'Kilcar, Co. Donegal',
+    dates: '20–22 November 2026',
+    cover: blueHavenGallery.photos[2].src,
+    coverAlt: blueHavenGallery.photos[2].alt,
+    photos: blueHavenGallery.photos,
+  },
+  {
     title: 'Summer at Santillán',
     location: 'Spain',
     dates: '5–11 July 2026',
@@ -129,22 +137,16 @@ export default function RetreatsPage() {
                   <img src={siteUrl(`${blueHavenImagePath}/donegal-bay-view.png`)} alt="A sweeping view over the beach and Donegal Bay near The Blue Haven" loading="lazy" />
                   <span><Images size={16} aria-hidden="true" /> View 5 photos</span>
                 </button>
-                <div className="retreat-card-topline"><span>Bookings open</span></div>
+                <div className="retreat-card-topline"><span>Enquiries open</span></div>
                 <div className="retreat-card-body">
                   <h3>The Blue Haven</h3>
                   <div className="retreat-card-meta">
-                    <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime="2026-11-20/2026-11-22">20–22 November 2026</time></p>
+                    <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime="2027-02-05/2027-02-07">5–7 February 2027</time></p>
                     <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" /> Kilcar, Co. Donegal</p>
                   </div>
-                  <ul className="retreat-card-details">
-                    <li>10 hours of Iyengar yoga included</li>
-                    <li>Friday scones, all Saturday meals, and Sunday breakfast and lunch included</li>
-                    <li>Shared accommodation: €395 per person</li>
-                    <li>Single accommodation: €480 per person</li>
-                    <li>A €100 deposit is required at the time of booking. The remaining balance is due no later than 24 hours before the retreat begins.</li>
-                  </ul>
+                  <p className="retreat-card-description">Join Annie for a weekend of yoga overlooking Donegal Bay, from Friday 5 to Sunday 7 February. Contact Annie for accommodation options, prices and availability.</p>
                 </div>
-                <button className="button button-dark" onClick={() => enquiryDialogRef.current?.open({ enquiryType: 'Retreats', subject: 'The Blue Haven weekend retreat' })} type="button"><Mail size={17} /> Book with Annie</button>
+                <button className="button button-dark" onClick={() => enquiryDialogRef.current?.open({ enquiryType: 'Retreats', subject: 'The Blue Haven weekend retreat, 5–7 February 2027' })} type="button"><Mail size={17} /> Enquire with Annie</button>
               </article>
               <article className="retreat-card lift-card">
                 <button aria-label="View photos from Locanda" className="retreat-card-image" onClick={() => photoGalleryRef.current?.open(locandaGallery)} type="button">
