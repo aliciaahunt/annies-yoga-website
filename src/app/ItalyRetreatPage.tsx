@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import SiteHeader from '@/components/SiteHeader'
+import RetreatRooms from '@/components/RetreatRooms'
 import SiteFooter from '@/components/SiteFooter'
 import EnquiryDialog, { type EnquiryDialogHandle } from '@/components/EnquiryDialog'
 import { locandaImagePath } from '@/app/locandaRetreatData'
@@ -13,50 +14,40 @@ export default function ItalyRetreatPage() {
   const photo = (file: string) => siteUrl(`${locandaImagePath}/${file}.jpg`)
 
   return (
-    <div className="italy-page">
+    <div className="retreat-detail-page">
       <SiteHeader />
       <main>
         <EnquiryDialog ref={enquiry} />
-        <section className="italy-hero">
+        <section className="retreat-detail-hero">
           <img src={photo('house')} alt="Locanda’s stone house and garden terrace in the evening light" fetchPriority="high" />
-          <div className="italy-hero-content section-shell">
-            <Link className="italy-back" to="/retreats"><ArrowLeft size={16} /> All retreats</Link>
-            <p className="italy-eyebrow">17–23 July 2027 · Locanda, Italy</p>
+          <div className="retreat-detail-hero-content section-shell">
+            <Link className="retreat-detail-back" to="/retreats"><ArrowLeft size={16} /> All retreats</Link>
+            <p className="retreat-detail-eyebrow">17–23 July 2027 · Locanda, Italy</p>
             <h1>A little space.<br /><em>A summer in Italy.</em></h1>
           </div>
         </section>
 
-        <section className="italy-stay section-shell" aria-labelledby="italy-stay-heading">
-          <header><p className="italy-eyebrow">Beyond the mat</p><h2 id="italy-stay-heading">Make yourself <em>at home.</em></h2></header>
-          <div className="italy-stay-grid">
+        <section className="retreat-detail-stay section-shell" aria-labelledby="retreat-detail-stay-heading">
+          <header><p className="retreat-detail-eyebrow">Beyond the mat</p><h2 id="retreat-detail-stay-heading">Make yourself <em>at home.</em></h2></header>
+          <div className="retreat-detail-stay-grid">
             <article><img src={photo('yoga-classes')} alt="Locanda’s wooden-beamed yoga studio set up with mats, bolsters and wall ropes" loading="lazy" /><h3>Yoga with Annie</h3><p>Enjoy 25 hours of yoga with Annie. Practise in two fully equipped indoor yoga studios or the outdoor pavilion, each with views over the gardens.</p></article>
             <article><img src={photo('meals-together')} alt="Trays of pizza topped with tomatoes, mozzarella and fresh basil" loading="lazy" /><h3>Meals together</h3><p>Enjoy Italian cuisine made with fresh, local and organic ingredients, with three meals each day included in your stay. Vegan and vegetarian options, along with other dietary requirements, can be catered for on request.</p></article>
             <article><img src={photo('relaxing-venue')} alt="A stone path beneath climbing plants and purple flowers leading to Locanda’s pool" loading="lazy" /><h3>Time to relax</h3><p>Spend your free time by the pool or find a quiet spot in the gardens.</p></article>
           </div>
         </section>
 
-        <section className="italy-booking" id="rooms" aria-labelledby="italy-rooms-heading">
-          <div className="italy-rooms-layout section-shell">
-            <img className="italy-room-photo" src={photo('shared-bedroom')} alt="Twin beds in a Locanda bedroom with exposed wooden beams" loading="lazy" />
-            <div>
-              <header><h2 id="italy-rooms-heading">Rooms &amp; prices</h2><p>All rooms are en-suite and feature air conditioning.</p></header>
-              <dl className="italy-room-prices">
-                {[['Triple room', '€1,250'], ['Twin room', '€1,350'], ['Single room', '€1,750']].map(([title, price]) => (
-                  <div key={title}><dt>{title}</dt><dd>{price}</dd></div>
-                ))}
-              </dl>
-              <p className="italy-price-note">Prices per person for the retreat.</p>
-              <div className="italy-booking-action">
-                <p>A non-refundable €250 deposit secures your booking.</p>
-                <button className="button button-dark" type="button" onClick={book}>Book with Annie <ArrowRight size={17} /></button>
-                <a className="italy-payment-link" href="#italy-payment-details" onClick={() => { document.querySelector<HTMLDetailsElement>('#italy-payment-details')?.setAttribute('open', '') }}>View payment details</a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <RetreatRooms
+          photo={{ src: `${locandaImagePath}/shared-bedroom.jpg`, alt: 'Twin beds in a Locanda bedroom with exposed wooden beams' }}
+          description="All rooms are en-suite and feature air conditioning."
+          rates={{ 'Triple room': '€1,250', 'Twin room': '€1,350', 'Single room': '€1,750' }}
+          paymentTerms="A non-refundable €250 deposit secures your booking."
+          onBook={book}
+        >
+          <a className="italy-payment-link" href="#italy-payment-details" onClick={() => { document.querySelector<HTMLDetailsElement>('#italy-payment-details')?.setAttribute('open', '') }}>View payment details</a>
+        </RetreatRooms>
 
         <section className="italy-questions section-shell" aria-labelledby="italy-questions-heading">
-          <div><p className="italy-eyebrow">Before you come</p><h2 id="italy-questions-heading">A few practical<br /><em>details.</em></h2></div>
+          <div><p className="retreat-detail-eyebrow">Before you come</p><h2 id="italy-questions-heading">A few practical<br /><em>details.</em></h2></div>
           <div>
             <details><summary>What will the yoga programme be like?</summary><p>Contact Annie for the planned programme and to discuss your yoga experience, access needs or any questions about taking part.</p></details>
             <details><summary>Can I discuss dietary requirements?</summary><p>Three meals per day are included. Please let Annie know about any dietary requirements before booking so she can check these with the venue.</p></details>

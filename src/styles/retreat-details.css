@@ -1,0 +1,64 @@
+.retreat-detail-page { background: var(--paper); }
+.retreat-detail-page h2 { margin-bottom: 24px; font-family: var(--serif); font-size: clamp(32px, 3.7vw, 52px); line-height: 1.12; letter-spacing: -.035em; }
+.retreat-detail-page h3 { font-family: var(--serif); font-size: 25px; line-height: 1.25; }
+.retreat-detail-eyebrow { margin-bottom: 22px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .17em; }
+.retreat-detail-hero { position: relative; min-height: 620px; display: flex; align-items: center; color: white; background: var(--forest); }
+.retreat-detail-hero > img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.retreat-detail-hero::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgba(12,26,19,.8), rgba(12,26,19,.38) 65%, rgba(12,26,19,.15)); }
+.retreat-detail-hero-content { position: relative; z-index: 1; padding-block: 40px 64px; }
+.retreat-detail-back { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 72px; font-size: 13px; }
+.retreat-detail-hero h1 { font-family: var(--serif); font-size: clamp(43px, 5.4vw, 76px); line-height: 1.08; letter-spacing: -.045em; margin-bottom: 26px; }
+.retreat-detail-stay-grid p { color: var(--muted); line-height: 1.8; }
+.retreat-detail-stay { padding-block: 64px 96px; scroll-margin-top: 72px; }
+.retreat-detail-stay > header { margin-bottom: 36px; }
+.retreat-detail-stay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.retreat-detail-stay-grid img { width: 100%; aspect-ratio: 4/4.5; object-fit: cover; margin-bottom: 25px; }
+.retreat-detail-stay-grid h3 { margin-bottom: 12px; }
+.retreat-programme ul { margin: 0; padding: 0; list-style: none; }
+.retreat-programme li { display: grid; grid-template-columns: 6em 1fr; gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+.retreat-programme li span { color: var(--moss-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
+.retreat-detail-booking { padding-block: 80px; background: var(--cream); scroll-margin-top: 100px; }
+.retreat-detail-rooms-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1280px; }
+.retreat-detail-room-photo { width: 100%; height: 440px; object-fit: cover; }
+.retreat-detail-booking header { margin-bottom: 26px; }
+.retreat-detail-booking header h2 { margin-bottom: 16px; }
+.retreat-detail-booking header p { color: var(--muted); }
+.retreat-room-prices { margin: 0; font-size: 18px; }
+.retreat-room-prices > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.retreat-room-prices dd { margin: 0; white-space: nowrap; }
+.retreat-price-note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.retreat-detail-booking-action { margin-top: 24px; }
+.retreat-detail-booking-action p { margin-bottom: 20px; font-size: 14px; }
+.retreat-detail-booking-action .button { cursor: pointer; }
+.italy-payment-link { display: block; width: fit-content; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+#italy-payment-details { scroll-margin-top: 110px; }
+.italy-questions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10%; padding-block: 88px; }
+.italy-questions details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.italy-questions details:first-child { border-top: 1px solid var(--line); }
+.italy-questions summary { cursor: pointer; font-weight: 500; }
+.italy-questions details p { margin: 18px 0 0; color: var(--muted); line-height: 1.8; }
+.italy-closing-photo img { width: 100%; height: 390px; object-fit: cover; object-position: center 44%; }
+.retreat-discover-button { margin-bottom: 24px; color: var(--forest); background: var(--sage); }
+.retreat-discover-button:is(:hover, :focus-visible) { background: var(--cream); }
+@media (max-width: 760px) {
+  .retreat-detail-hero { min-height: 560px; }
+  .retreat-detail-back { margin-bottom: 56px; }
+  .italy-questions { grid-template-columns: 1fr; gap: 32px; }
+  .retreat-detail-stay { padding-block: 48px 60px; }
+  .retreat-detail-stay-grid, .retreat-detail-rooms-layout { grid-template-columns: 1fr; }
+  .retreat-detail-rooms-layout { gap: 32px; }
+  .retreat-detail-room-photo { height: auto; aspect-ratio: 4/3; }
+  .retreat-detail-stay-grid { gap: 30px; }
+  .retreat-detail-stay-grid img { aspect-ratio: 4/3; }
+  .retreat-detail-booking, .italy-questions { padding-block: 56px; }
+  .italy-closing-photo img { height: 260px; }
+}
+@media (max-width: 900px) {
+  .retreat-programme h3 { font-size: 21px; }
+  .retreat-programme li { grid-template-columns: 5.5em 1fr; gap: 8px; font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .retreat-detail-page main { --page-gutter: 24px; }
+  .retreat-detail-hero h1 { font-size: 10.5vw; }
+}
+.retreat-programme img { aspect-ratio: 16/9; }

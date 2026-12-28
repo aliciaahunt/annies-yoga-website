@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
+import { blueHavenEnquiry, blueHavenGallery, blueHavenPhotos, blueHavenRates } from '@/app/blueHavenRetreatData'
 import { locandaGallery, locandaImagePath } from '@/app/locandaRetreatData'
 import { useRef } from 'react'
 import { CalendarDays, Images, Mail, MapPin } from 'lucide-react'
 import EnquiryDialog, { type EnquiryDialogHandle } from '@/components/EnquiryDialog'
-import RetreatPhotoGallery, { type RetreatPhotoGalleryData, type RetreatPhotoGalleryHandle } from '@/components/RetreatPhotoGallery'
+import RetreatPhotoGallery, { type RetreatPhotoGalleryHandle } from '@/components/RetreatPhotoGallery'
 import RetreatJournalGallery, { type RetreatJournal } from '@/components/RetreatJournalGallery'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
@@ -12,27 +13,14 @@ import { siteUrl } from '@/lib/siteUrl'
 const retreatImagePath = '/images/retreats/santillan-july-2026'
 const novemberRetreatImagePath = '/images/retreats/santillan-november-2025'
 const irelandRetreatImagePath = '/images/retreats/ireland-retreats'
-const blueHavenImagePath = '/images/retreats/upcoming/blue-haven'
-
-const blueHavenGallery: RetreatPhotoGalleryData = {
-  title: 'The Blue Haven',
-  meta: 'A coastal weekend retreat in South Donegal',
-  photos: [
-    { src: `${blueHavenImagePath}/donegal-bay-view.png`, alt: 'A sweeping view over the beach and Donegal Bay near The Blue Haven' },
-    { src: `${blueHavenImagePath}/donegal-coast.jpg`, alt: 'The Atlantic Ocean viewed from the green Donegal coast near The Blue Haven' },
-    { src: `${blueHavenImagePath}/blue-haven-cottages.jpg`, alt: 'An aerial view of the thatched Blue Haven cottages beside the Donegal coast' },
-    { src: `${blueHavenImagePath}/sea-view-bedroom.jpg`, alt: 'A bright bedroom prepared for guests at The Blue Haven' },
-    { src: `${blueHavenImagePath}/sea-view-dining-room.png`, alt: 'The sea-view dining room at The Blue Haven' },
-  ],
-}
 
 const retreatJournals: RetreatJournal[] = [
   {
     title: 'November at The Blue Haven',
     location: 'Kilcar, Co. Donegal',
     dates: '20–22 November 2026',
-    cover: blueHavenGallery.photos[2].src,
-    coverAlt: blueHavenGallery.photos[2].alt,
+    cover: blueHavenPhotos.cottages.src,
+    coverAlt: blueHavenPhotos.cottages.alt,
     photos: blueHavenGallery.photos,
   },
   {
@@ -132,30 +120,35 @@ export default function RetreatsPage() {
             </header>
 
             <div className="retreat-cards">
-              <article className="retreat-card lift-card">
+              <article className="retreat-card lift-card" aria-labelledby="blue-haven-heading">
                 <button aria-label="View photos from The Blue Haven" className="retreat-card-image" onClick={() => photoGalleryRef.current?.open(blueHavenGallery)} type="button">
-                  <img src={siteUrl(`${blueHavenImagePath}/donegal-bay-view.png`)} alt="A sweeping view over the beach and Donegal Bay near The Blue Haven" loading="lazy" />
+                  <img src={siteUrl(blueHavenPhotos.bay.src)} alt={blueHavenPhotos.bay.alt} loading="lazy" />
                   <span><Images size={16} aria-hidden="true" /> View 5 photos</span>
                 </button>
-                <div className="retreat-card-topline"><span>Enquiries open</span></div>
+                <div className="retreat-card-topline"><span>Bookings open</span></div>
                 <div className="retreat-card-body">
-                  <h3>The Blue Haven</h3>
+                  <h3 id="blue-haven-heading">The Blue Haven</h3>
                   <div className="retreat-card-meta">
                     <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime="2027-02-05/2027-02-07">5–7 February 2027</time></p>
                     <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" /> Kilcar, Co. Donegal</p>
                   </div>
-                  <p className="retreat-card-description">Join Annie for a weekend of yoga overlooking Donegal Bay, from Friday 5 to Sunday 7 February. Contact Annie for accommodation options, prices and availability.</p>
+                  <ul className="retreat-card-details">
+                    <li>{blueHavenRates['Shared room']} per person sharing or {blueHavenRates['Single room']} for a single room</li>
+                    <li>All meals included</li>
+                    <li>10 hours of yoga overlooking Donegal Bay</li>
+                  </ul>
+                  <Link className="button retreat-discover-button" to="/retreats/blue-haven" aria-label="Discover more about The Blue Haven">Discover more</Link>
                 </div>
-                <button className="button button-dark" onClick={() => enquiryDialogRef.current?.open({ enquiryType: 'Retreats', subject: 'The Blue Haven weekend retreat, 5–7 February 2027' })} type="button"><Mail size={17} /> Enquire with Annie</button>
+                <button className="button button-dark" onClick={() => enquiryDialogRef.current?.open(blueHavenEnquiry)} type="button"><Mail size={17} /> Book with Annie</button>
               </article>
-              <article className="retreat-card lift-card">
+              <article className="retreat-card lift-card" aria-labelledby="locanda-heading">
                 <button aria-label="View photos from Locanda" className="retreat-card-image" onClick={() => photoGalleryRef.current?.open(locandaGallery)} type="button">
                   <img src={siteUrl(`${locandaImagePath}/house.jpg`)} alt="The stone house at Locanda with blue shutters and a garden terrace at dusk" loading="lazy" />
                   <span><Images size={16} aria-hidden="true" /> View 8 photos</span>
                 </button>
                 <div className="retreat-card-topline"><span>Bookings open</span></div>
                 <div className="retreat-card-body">
-                  <h3>Locanda, Italy</h3>
+                  <h3 id="locanda-heading">Locanda, Italy</h3>
                   <div className="retreat-card-meta">
                     <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime="2027-07-17/2027-07-23">17–23 July 2027</time></p>
                     <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" /> Locanda, Italy</p>
@@ -165,7 +158,7 @@ export default function RetreatsPage() {
                     <li>Three meals per day included</li>
                     <li>Shared and single rooms available</li>
                   </ul>
-                  <Link className="button italy-discover-button" to="/retreats/italy">Discover more</Link>
+                  <Link className="button retreat-discover-button" to="/retreats/italy" aria-label="Discover more about Locanda, Italy">Discover more</Link>
                 </div>
                 <button className="button button-dark" onClick={() => enquiryDialogRef.current?.open({ enquiryType: 'Retreats', subject: 'Locanda, Italy retreat — 17–23 July 2027' })} type="button"><Mail size={17} /> Book with Annie</button>
               </article>

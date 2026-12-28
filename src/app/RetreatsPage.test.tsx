@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
@@ -24,19 +24,22 @@ describe('retreats page ending', () => {
 })
 
 describe('upcoming retreats', () => {
-  it('offers enquiries for the February Blue Haven weekend retreat', async () => {
+  it('offers bookings for the February Blue Haven weekend retreat', async () => {
     render(<RetreatsPage />, { wrapper: MemoryRouter })
 
     expect(screen.getByRole('heading', { name: 'The Blue Haven' })).toBeInTheDocument()
     expect(screen.getByText('5–7 February 2027')).toHaveAttribute('datetime', '2027-02-05/2027-02-07')
-    expect(screen.queryByText(/€395|€480/)).toBeNull()
+    const card = within(screen.getByRole('article', { name: 'The Blue Haven' }))
+    expect(card.getByText('€395 per person sharing or €480 for a single room')).toBeInTheDocument()
+    expect(card.getByText('All meals included')).toBeInTheDocument()
+    expect(card.getByText('Bookings open')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'View photos from The Blue Haven' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'A sweeping view over the beach and Donegal Bay near The Blue Haven' })).toHaveAttribute(
       'src',
       expect.stringContaining('/images/retreats/upcoming/blue-haven/donegal-bay-view.png'),
     )
     expect(screen.getByText('View 5 photos')).toBeInTheDocument()
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Enquire with Annie' }))
+    await userEvent.setup().click(card.getByRole('button', { name: 'Book with Annie' }))
     expect(screen.getByRole('dialog', { name: 'Enquire about The Blue Haven weekend retreat, 5–7 February 2027' })).toBeInTheDocument()
   })
 

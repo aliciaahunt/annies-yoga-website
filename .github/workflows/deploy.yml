@@ -37,7 +37,7 @@ jobs:
           VITE_FORMS_ENDPOINT: ${{ vars.FORMS_ENDPOINT }}
       - name: Add route entry points and single-page app fallback
         run: |
-          for route in schedule private-classes workshops retreats about contact; do
+          for route in schedule private-classes workshops retreats retreats/blue-haven about contact; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
           done

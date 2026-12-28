@@ -173,3 +173,22 @@ test('upcoming retreat cards remain readable without overflow on mobile', async 
   await expect(page.getByRole('heading', { name: 'Locanda, Italy' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
+
+for (const width of [390, 1440]) {
+  test(`Blue Haven programme and booking are accessible at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('retreats')
+    await page.getByRole('link', { name: 'Discover more about The Blue Haven' }).click()
+    await expect(page).toHaveURL(/\/retreats\/blue-haven$/)
+    await expect(page).toHaveTitle(/The Blue Haven Yoga Retreat/)
+    await page.getByRole('link', { name: 'Weekend programme' }).click()
+    await expect(page.getByRole('heading', { name: 'Weekend programme' })).toBeInViewport()
+    await expect(page.getByRole('list', { name: 'Saturday 6 February' }).getByRole('listitem')).toHaveCount(6)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await page.getByRole('button', { name: 'Book with Annie' }).click()
+    await expect(page.getByRole('dialog', { name: 'Enquire about The Blue Haven weekend retreat, 5–7 February 2027' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await page.getByRole('link', { name: 'All retreats' }).click()
+    await expect(page).toHaveURL(/\/retreats$/)
+  })
+}
