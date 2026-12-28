@@ -10,8 +10,8 @@ const eventStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: workshop.name,
-  startDate: '2026-12-30T10:00:00Z',
-  endDate: '2026-12-30T16:00:00Z',
+  startDate: '2026-12-30T09:00:00Z',
+  endDate: '2026-12-30T15:00:00Z',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   description: workshop.description,
@@ -89,7 +89,7 @@ export default function WorkshopsPage() {
                       <h3>{workshop.name}</h3>
                       <p className="retreat-card-description">{workshop.description}</p>
                       <div className="retreat-card-meta">
-                        <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime={workshop.eventDate}>{workshop.displayDate}</time></p>
+                        <p className="retreat-card-date"><CalendarDays size={17} aria-hidden="true" /><time dateTime={workshop.eventDate}>{workshop.displayDate} · {workshop.time}</time></p>
                         <p className="retreat-card-location"><MapPin size={17} aria-hidden="true" />{workshop.place}</p>
                       </div>
                       <ul className="retreat-card-details">

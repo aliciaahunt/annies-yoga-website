@@ -114,11 +114,11 @@ describe('SchedulePage reservations', () => {
     expect(workshopBlock?.parentElement).toHaveClass('workshop-schedule-overlay')
     expect(workshopBlock?.parentElement).toHaveStyle({
       '--workshop-column': '4',
-      '--workshop-offset': '126px',
+      '--workshop-offset': '42px',
     })
-    expect(workshopBlock).toHaveTextContent('10:00 am–4:00 pm')
+    expect(workshopBlock).toHaveTextContent('9:00 am–3:00 pm')
     expect(workshopBlock).toHaveTextContent('5 hours of yoga')
-    expect(workshopBlock).toHaveTextContent('Morning yoga 10:00 am–1:00 pm · Lunch break 1:00–2:00 pm · Afternoon yoga 2:00–4:00 pm')
+    expect(workshopBlock).toHaveTextContent('Morning yoga 9:00 am–12:00 pm · Lunch break 12:00–1:00 pm · Afternoon yoga 1:00–3:00 pm')
   })
 
   it('presents the workshop as a compact notice before class pricing', () => {
@@ -127,8 +127,9 @@ describe('SchedulePage reservations', () => {
     const notice = screen.getByRole('complementary', { name: 'Yoga Workshop with Annie' })
     const pricing = screen.getByRole('region', { name: 'Class pricing' })
     expect(notice.compareDocumentPosition(pricing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(notice).toHaveTextContent('Please bring a light lunch')
+    expect(notice).toHaveTextContent('Please bring your own lunch. Light refreshments will be provided.')
     expect(notice).toHaveTextContent('30 December 2026')
+    expect(notice).toHaveTextContent('9:00 am–3:00 pm')
     expect(notice).toHaveTextContent('£45')
     expect(within(notice).getByRole('link', { name: 'View workshop' })).toHaveAttribute('href', '/workshops')
   })

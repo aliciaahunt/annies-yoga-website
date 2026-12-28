@@ -6,7 +6,8 @@ test('workshop details lead to the reservation flow', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'Iyengar Yoga with Aisling Guirke' })).toBeVisible()
   await expect(page.getByText('Wednesday 30 December 2026')).toBeVisible()
-  await expect(page.getByText(/Please bring a light lunch/)).toBeVisible()
+  await expect(page.getByText(/Please bring your own lunch. Light refreshments will be provided/)).toBeVisible()
+  await expect(page.getByText(/9:00 am–3:00 pm/)).toBeVisible()
   await page.getByRole('button', { name: 'Request a place' }).click()
   await expect(page.getByRole('dialog', { name: 'Reserve Yoga Workshop with Annie' })).toBeVisible()
 })

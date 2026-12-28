@@ -31,11 +31,16 @@ describe('WorkshopsPage', () => {
     expect(within(past).queryByRole('button')).toBeNull()
     const upcoming = screen.getByRole('region', { name: 'Upcoming workshops.' })
     expect(upcoming).toHaveTextContent('Wednesday 30 December 2026')
-    expect(upcoming).toHaveTextContent('Please bring a light lunch. Tea and coffee are provided.')
-    expect(upcoming).toHaveTextContent('Morning yoga · 10:00 am–1:00 pm')
-    expect(upcoming).toHaveTextContent('Afternoon yoga · 2:00–4:00 pm')
+    expect(upcoming).toHaveTextContent('Please bring your own lunch. Light refreshments will be provided.')
+    expect(upcoming).toHaveTextContent('9:00 am–3:00 pm')
+    expect(upcoming).toHaveTextContent('Morning yoga · 9:00 am–12:00 pm')
+    expect(upcoming).toHaveTextContent('Lunch break · 12:00–1:00 pm')
+    expect(upcoming).toHaveTextContent('Afternoon yoga · 1:00–3:00 pm')
     expect(upcoming).toHaveTextContent('£45 per person')
-    expect(container.querySelector('script[type="application/ld+json"]')).toHaveTextContent('EventScheduled')
+    const event = container.querySelector('script[type="application/ld+json"]')
+    expect(event).toHaveTextContent('EventScheduled')
+    expect(event).toHaveTextContent('2026-12-30T09:00:00Z')
+    expect(event).toHaveTextContent('2026-12-30T15:00:00Z')
   })
 
   it('archives the December workshop after the event', () => {
@@ -54,8 +59,10 @@ describe('WorkshopsPage', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Reserve Yoga Workshop with Annie' })
     expect(dialog).toHaveTextContent('Wednesday 30 December')
+    expect(dialog).toHaveTextContent('9:00 am–3:00 pm')
+    expect(dialog).toHaveTextContent('12:00–1:00 pm · Please bring your own lunch.')
     expect(dialog).toHaveTextContent('5 hours of yoga')
-    expect(within(dialog).getByLabelText('Workshop pricing')).toHaveTextContent('£45 including tea and coffee')
+    expect(within(dialog).getByLabelText('Workshop pricing')).toHaveTextContent('£45 including light refreshments')
   })
 
   it('submits the booking as a workshop rather than an ordinary class', async () => {
@@ -75,6 +82,7 @@ describe('WorkshopsPage', () => {
     await screen.findByText(/Reference ABC12345/)
     const requestBody = fetchMock.mock.calls[0][1]?.body as FormData
     expect(requestBody.get('event_kind')).toBe('workshop')
+    expect(requestBody.get('class_time')).toBe('9:00 am–3:00 pm')
   })
 
   it('adds Workshops to the primary navigation', () => {

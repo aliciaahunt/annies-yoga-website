@@ -85,7 +85,7 @@ export default function ClassReservationForm({ selectedClass }: ClassReservation
     <form className="reservation-form" aria-label={`Request a place in ${selectedClass.name}`} onSubmit={handleSubmit}>
       <aside className="reservation-pricing" aria-label={selectedClass.kind === 'workshop' ? 'Workshop pricing' : 'Class pricing'}>
         {selectedClass.kind === 'workshop' ? (
-          <><strong>Workshop price</strong><span>£{selectedClass.price} including tea and coffee</span></>
+          <><strong>Workshop price</strong><span>£{selectedClass.price} including light refreshments</span></>
         ) : (
           <><strong>{pricePlan.label} pricing</strong><span>£{pricePlan.singleClassPrice} per class</span><span>£{pricePlan.packagePrice} six-week package</span></>
         )}

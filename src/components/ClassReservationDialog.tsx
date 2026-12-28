@@ -65,7 +65,7 @@ export default function ClassReservationDialog({ selectedClass, onClose }: {
           <div><dt>Time</dt><dd>{selectedClass.time} · {selectedClass.duration}</dd></div>
           <div><dt>Location</dt><dd>{selectedClass.place}</dd></div>
           {selectedClass.kind === 'workshop' ? (
-            <div><dt>Lunch</dt><dd>1:00–2:00 pm · Please bring a light lunch.</dd></div>
+            <div><dt>Lunch</dt><dd>{selectedClass.sessions.find(session => session.label === 'Lunch break')?.time} · Please bring your own lunch.</dd></div>
           ) : <div><dt>Level</dt><dd>{selectedClass.level}</dd></div>}
         </dl>
         <ClassReservationForm selectedClass={selectedClass} />
